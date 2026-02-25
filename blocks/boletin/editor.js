@@ -107,7 +107,7 @@
                     // Cabecera del bloque
                     el( 'div', { className: 'nw-block-header' },
                         el( 'strong', {}, ' Newestler · Boletín Semanal' ),
-                        el( 'span', { className: 'nw-block-badge' }, 'Solo visible en el editor' )
+                        el( 'span', { className: 'nw-block-badge' }, 'Vista previa en editor' )
                     ),
 
                     // Botones de acción

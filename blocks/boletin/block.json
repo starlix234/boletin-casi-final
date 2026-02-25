@@ -6,7 +6,7 @@
     "title": "Newestler · Boletín Semanal",
     "category": "widgets",
     "icon": "newspaper",
-    "description": "Genera y descarga el boletín semanal de Contraplano. Solo visible en el editor.",
+    "description": "Genera y muestra el boletín semanal de Contraplano.",
     "supports": {
         "html": false,
         "inserter": true

@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Newestler
-Description: Generador de boletines semanales para Contraplano. Bloque de Gutenberg solo visible en el editor.
+Description: Generador de boletines semanales para Contraplano. Incluye bloque de Gutenberg y shortcode para mostrar el boletín.
 Version: 2.0.1
 Author: Constanza Leiva-Eduardo Velazquez
 Text Domain: newestler
@@ -38,6 +38,14 @@ function newestler_register_block() {
         NEWESTLER_VERSION
     );
 
+    // Registrar estilo público
+    wp_register_style(
+        'newestler-public-style',
+        NEWESTLER_URL . 'assets/css/public.css',
+        array(),
+        NEWESTLER_VERSION
+    );
+
     // Pasar variables al JS ANTES de que se use el script
     wp_localize_script(
         'newestler-editor-script',
@@ -54,9 +62,16 @@ function newestler_register_block() {
         array(
             'editor_script'   => 'newestler-editor-script',
             'editor_style'    => 'newestler-editor-style',
-            'render_callback' => '__return_empty_string',
+            'style'           => 'newestler-public-style',
+            'render_callback' => 'newestler_render_block',
         )
     );
+}
+
+function newestler_render_block( $attributes ) {
+    $start_date = $attributes['startDate'] ?? '';
+    $end_date = $attributes['endDate'] ?? '';
+    return Newestler_Public::instance()->generar_html( $start_date, $end_date, false );
 }
 
 // ── AJAX: generar HTML del boletín ──────────────────────────────────────────
@@ -75,3 +90,15 @@ function newestler_ajax_preview() {
 
     wp_send_json_success( array( 'html' => $html ) );
 }
+
+// ── Shortcode para mostrar el boletín ───────────────────────────────────────
+add_shortcode( 'newestler_boletin', 'newestler_shortcode_boletin' );
+function newestler_shortcode_boletin( $atts ) {
+    $atts = shortcode_atts( array(
+        'start_date' => '',
+        'end_date'   => '',
+    ), $atts );
+
+    return Newestler_Public::instance()->generar_html( $atts['start_date'], $atts['end_date'], false );
+}
+?>

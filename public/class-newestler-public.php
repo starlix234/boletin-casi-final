@@ -44,12 +44,14 @@ class Newestler_Public {
         );
     }
 
-    public function generar_html( $start_date = '', $end_date = '' ) {
+    public function generar_html( $start_date = '', $end_date = '', $full_html = true ) {
         list( $start, $end ) = $this->rango( $start_date, $end_date );
         $secciones = $this->secciones();
 
         ob_start();
-?><!DOCTYPE html>
+        if ( $full_html ) {
+            ?>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8" />
@@ -179,6 +181,13 @@ class Newestler_Public {
 </head>
 <body>
 <div class="container">
+            <?php
+        } else {
+            ?>
+<div class="newestler-boletin">
+            <?php
+        }
+        ?>
 
     <!-- HEADER -->
     <header>
@@ -213,22 +222,21 @@ class Newestler_Public {
                     $excerpt = wp_trim_words( $excerpt, 60, '...' );
                 }
                 $thumb_url = get_the_post_thumbnail_url( null, 'large' );
-    ?>
-    <article>
-        <h2><?php echo esc_html( $titulo ); ?></h2>
-        <?php if ( $thumb_url ) : ?>
-        <div class="image-container">
-            <a target="_blank" href="<?php echo esc_url( $permalink ); ?>">
-                <img src="<?php echo esc_url( $thumb_url ); ?>" alt="Imagen del artículo" />
-            </a>
-        </div>
-        <?php endif; ?>
-        <div class="description-container">
-            <p><?php echo esc_html( $excerpt ); ?></p>
-            <a target="_blank" href="<?php echo esc_url( $permalink ); ?>">Continuar leyendo</a>
-        </div>
-    </article>
-    <?php
+
+                echo '<article>';
+                echo '<h2>' . esc_html( $titulo ) . '</h2>';
+                if ( $thumb_url ) {
+                    echo '<div class="image-container">';
+                    echo '<a target="_blank" href="' . esc_url( $permalink ) . '">';
+                    echo '<img src="' . esc_url( $thumb_url ) . '" alt="Imagen del artículo" />';
+                    echo '</a>';
+                    echo '</div>';
+                }
+                echo '<div class="description-container">';
+                echo '<p>' . esc_html( $excerpt ) . '</p>';
+                echo '<a target="_blank" href="' . esc_url( $permalink ) . '">Continuar leyendo</a>';
+                echo '</div>';
+                echo '</article>';
             endwhile;
             wp_reset_postdata();
         else :
@@ -282,9 +290,19 @@ class Newestler_Public {
     </footer>
 
 </div><!-- cierre .container -->
+<?php
+        if ( $full_html ) {
+            ?>
 </body>
 </html>
-<?php
+            <?php
+        } else {
+            ?>
+</div>
+            <?php
+        }
         return ob_get_clean();
     }
 }
+
+?>
