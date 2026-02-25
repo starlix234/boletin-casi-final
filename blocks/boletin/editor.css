@@ -1,0 +1,92 @@
+/* Bloque Newestler en el editor de Gutenberg */
+
+.newestler-editor-block {
+    border: 2px dashed #004d40;
+    border-radius: 10px;
+    padding: 1.2rem;
+    background: #f0faf8;
+    font-family: Arial, sans-serif;
+}
+
+.nw-block-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: #004d40;
+}
+
+.nw-block-badge {
+    margin-left: auto;
+    background: #004d40;
+    color: #fff;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+}
+
+.nw-block-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.nw-block-error {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    color: #856404;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+/* Preview del boletín dentro del editor */
+.nw-block-preview {
+    border: 1px solid #d0e8e4;
+    border-radius: 8px;
+    overflow: auto;
+    max-height: 600px;
+    background: #fff;
+    padding: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* Estilos del boletín dentro del preview */
+.nw-block-preview article {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-color: #f5f5f5;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.nw-block-preview article h2 {
+    margin-top: 0;
+    color: #004d40;
+    font-size: 1.2rem;
+}
+
+.nw-block-preview img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.nw-block-preview .nw-seccion-titulo {
+    padding: 0.5rem 1rem;
+    background-color: #004d40;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 6px;
+    margin: 1.5rem 0 0.8rem;
+    font-size: 0.95rem;
+}
+
+.nw-block-preview a {
+    color: #004d40;
+}
