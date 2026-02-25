@@ -1,0 +1,26 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "newestler/boletin",
+    "version": "1.0.0",
+    "title": "Newestler · Boletín Semanal",
+    "category": "widgets",
+    "icon": "newspaper",
+    "description": "Genera y descarga el boletín semanal de Contraplano. Solo visible en el editor.",
+    "supports": {
+        "html": false,
+        "inserter": true
+    },
+    "attributes": {
+        "startDate": {
+            "type": "string",
+            "default": ""
+        },
+        "endDate": {
+            "type": "string",
+            "default": ""
+        }
+    },
+    "editorScript": "newestler-editor-script",
+    "editorStyle": "newestler-editor-style"
+}
