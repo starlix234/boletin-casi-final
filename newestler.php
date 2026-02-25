@@ -6,7 +6,7 @@ Version: 2.0.1
 Author: Constanza Leiva
 Text Domain: newestler
 Domain Path: /languages
-Author URI: contraplano.cl
+Author URI: https://contraplano.cl
 */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
