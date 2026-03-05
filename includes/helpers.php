@@ -42,6 +42,3 @@ function newestler_get_last_week_range() {
 }
 
 
-?>
-
-

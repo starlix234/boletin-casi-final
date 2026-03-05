@@ -219,7 +219,7 @@ class Newestler_Public {
                 if ( empty( $excerpt ) ) {
                     $excerpt = wp_trim_words( wp_strip_all_tags( get_the_content() ), 60, '...' );
                 } else {
-                    $excerpt = wp_trim_words( $excerpt, 60, '...' );
+                    $excerpt = wp_trim_words( $excerpt,60, '...' );
                 }
                 $thumb_url = get_the_post_thumbnail_url( null, 'large' );
 
@@ -228,7 +228,7 @@ class Newestler_Public {
                 if ( $thumb_url ) {
                     echo '<div class="image-container">';
                     echo '<a target="_blank" href="' . esc_url( $permalink ) . '">';
-                    echo '<img src="' . esc_url( $thumb_url ) . '" alt="Imagen del artículo" />';
+                    echo '<img src="' .( $thumb_url ) . '" alt="Imagen del artículo" />';
                     echo '</a>';
                     echo '</div>';
                 }
@@ -247,7 +247,7 @@ class Newestler_Public {
 
     <!-- FOOTER -->
     <footer>
-        <h3>Visítanos en nuestro sitio web</h3>
+        <h3 class="titulo">Visítanos en nuestro sitio web</h3>
         <p>Mantente al tanto de todas las novedades visitando <a class="sitio" href="https://www.contraplano.cl">contraplano.cl</a></p>
         <a href="https://www.contraplano.cl" rel="noopener" target="_blank">
             <img class="logo-footer" alt="Logo Contraplano"
@@ -281,12 +281,7 @@ class Newestler_Public {
             </a>
         </div>
 
-        <p style="text-align: right; margin-top: 1rem;">
-            <a href="{{ unsubscribe_url }}"
-               style="color: #999; font-size: 0.75rem; text-decoration: none; border-bottom: 1px solid #ccc;">
-                Darse de baja
-            </a>
-        </p>
+        
     </footer>
 
 </div><!-- cierre .container -->

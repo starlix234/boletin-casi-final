@@ -1,5 +1,8 @@
 /* Estilos para el boletín semanal */
 
+.titulo{
+    color:white;
+}
 .newestler-boletin {
     max-width: 800px;
     margin: 2rem auto;
