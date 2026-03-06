@@ -45,208 +45,195 @@ class Newestler_Public {
     }
 
     public function generar_html( $start_date = '', $end_date = '', $full_html = true ) {
+
         list( $start, $end ) = $this->rango( $start_date, $end_date );
         $secciones = $this->secciones();
 
         ob_start();
+
         if ( $full_html ) {
-            ?>
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Boletín Semanal · Contraplano</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f5f5f5;
-            margin: 0;
-            padding: 0;
-        }
-        .container {
-            max-width: 800px;
-            margin: 2rem auto;
-            padding: 0.5rem;
-            background-color: #ffffff;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        header {
-            border-radius: 10px;
-            margin-bottom: 1rem;
-            overflow: hidden;
-        }
-        header img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        article {
-            margin-bottom: 2rem;
-            padding: 1rem;
-            background-color: #f5f5f5;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        article:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-        }
-        article h2 {
-            margin-top: 0;
-            color: #004d40;
-            font-size: 1.8rem;
-        }
-        .image-container {
-            margin: 1rem 0;
-            border-radius: 10px;
-            overflow: hidden;
-        }
-        .image-container img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        .description-container {
-            text-align: justify;
-            margin: 1rem 0;
-        }
-        .description-container a {
-            display: inline-block;
-            margin-top: 1rem;
-            padding: 0.5rem 1rem;
-            color: #fff;
-            background-color: #004d40;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-            white-space: nowrap;
-        }
-        .description-container a:hover {
-            background-color: #00362e;
-        }
-        footer {
-            text-align: center;
-            padding: 1.5rem;
-            background-color: #00362e;
-            color: #ffffff;
-            border-radius: 0 0 10px 10px;
-            margin-top: 1rem;
-        }
-        footer h3 {
-            margin: 0 0 0.5rem 0;
-        }
-        footer p {
-            margin: 5px 0;
-        }
-        footer a.sitio {
-            color: #00FFAA;
-            font-weight: bold;
-            text-decoration: none;
-        }
-        footer img.logo-footer {
-            width: 100px;
-            margin-top: 10px;
-        }
-        .icons-container {
-            margin: 1.5rem 0 0.5rem 0;
-            text-align: center;
-        }
-        .icons-container a {
-            display: inline-block;
-            margin: 0 8px;
-        }
-        .icons-container img {
-            width: 40px;
-            height: 40px;
-            transition: transform 0.3s;
-            border-radius: 5px;
-        }
-        .icons-container img:hover {
-            transform: scale(1.2);
-        }
-        @media (max-width: 768px) {
-            .container { padding: 0.5rem; margin: 1rem; }
-            article h2 { font-size: 1.5rem; }
-            .description-container p { font-size: 0.875rem; }
-            .description-container a { font-size: 0.875rem; }
-            .icons-container img { width: 30px; height: 30px; margin: 6px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boletín Semanal · Contraplano</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+line-height:1.6;
+color:#333;
+background:#f5f5f5;
+margin:0;
+padding:0;
+}
+
+.container{
+max-width:800px;
+margin:2rem auto;
+padding:0.5rem;
+background:#fff;
+border-radius:10px;
+box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+header{
+border-radius:10px;
+margin-bottom:1rem;
+overflow:hidden;
+}
+
+header img{
+width:100%;
+height:auto;
+display:block;
+}
+
+article{
+margin-bottom:2rem;
+padding:1rem;
+background:#f5f5f5;
+border-radius:10px;
+box-shadow:0 4px 8px rgba(0,0,0,0.1);
+}
+
+article h2{
+margin-top:0;
+color:#004d40;
+font-size:1.8rem;
+}
+
+.image-container{
+margin:1rem 0;
+border-radius:10px;
+overflow:hidden;
+}
+
+.image-container img{
+width:100%;
+height:auto;
+display:block;
+}
+
+.description-container{
+text-align:justify;
+margin:1rem 0;
+}
+
+.description-container a{
+display:inline-block;
+margin-top:1rem;
+padding:0.5rem 1rem;
+color:#fff;
+background:#004d40;
+font-weight:bold;
+text-decoration:none;
+border-radius:5px;
+}
+
+footer{
+text-align:center;
+padding:1.5rem;
+background:#00362e;
+color:#fff;
+border-radius:0 0 10px 10px;
+margin-top:1rem;
+}
+
+</style>
+
 </head>
 <body>
 <div class="container">
-            <?php
+
+<?php
         } else {
-            ?>
+?>
+
 <div class="newestler-boletin">
-            <?php
+
+<?php
         }
-        ?>
+?>
 
-    <!-- HEADER -->
-    <header>
-        <img src="https://contraplano.cl/wp-content/uploads/2026/02/banner-contraplano-nuevo.png"
-             alt="Contraplano - 25 años al servicio de la comunidad" />
-    </header>
+<header>
+<img src="https://contraplano.cl/wp-content/uploads/2026/02/banner-contraplano-nuevo.png">
+</header>
 
-    <?php foreach ( $secciones as $seccion ) :
+<?php
 
-        $query = new WP_Query( array(
-            'post_type'      => 'post',
-            'post_status'    => 'publish',
-            'posts_per_page' => $seccion['limit'],
-            'category_name'  => $seccion['slug'],
-            'date_query'     => array( array(
-                'after'     => $start,
-                'before'    => $end,
-                'inclusive' => true,
-            ) ),
-            'orderby' => 'date',
-            'order'   => 'DESC',
-        ) );
+foreach ( $secciones as $seccion ) :
 
-        if ( $query->have_posts() ) :
-            while ( $query->have_posts() ) : $query->the_post();
-                $permalink = get_permalink();
-                $titulo    = get_the_title();
-                $excerpt   = get_the_excerpt();
-                if ( empty( $excerpt ) ) {
-                    $excerpt = wp_trim_words( wp_strip_all_tags( get_the_content() ), 60, '...' );
-                } else {
-                    $excerpt = wp_trim_words( $excerpt,60, '...' );
-                }
-                $thumb_url = get_the_post_thumbnail_url( null, 'large' );
+$query = new WP_Query(array(
 
-                echo '<article>';
-                echo '<h2>' . esc_html( $titulo ) . '</h2>';
-                if ( $thumb_url ) {
-                    echo '<div class="image-container">';
-                    echo '<a target="_blank" href="' . esc_url( $permalink ) . '">';
-                    echo '<img src="' .( $thumb_url ) . '" alt="Imagen del artículo" />';
-                    echo '</a>';
-                    echo '</div>';
-                }
-                echo '<div class="description-container">';
-                echo '<p>' . esc_html( $excerpt ) . '</p>';
-                echo '<a target="_blank" href="' . esc_url( $permalink ) . '">Continuar leyendo</a>';
-                echo '</div>';
-                echo '</article>';
-            endwhile;
-            wp_reset_postdata();
-        else :
-            wp_reset_postdata();
-        endif;
-    endforeach;
-    ?>
+'post_type'=>'post',
+'post_status'=>'publish',
+'posts_per_page'=>$seccion['limit'],
+'category_name'=>$seccion['slug'],
 
-    <!-- FOOTER -->
-    <footer>
+'date_query'=>array(
+array(
+'after'=>$start,
+'before'=>$end,
+'inclusive'=>true
+)
+),
+
+'orderby'=>'date',
+'order'=>'DESC'
+
+));
+
+if ( $query->have_posts() ) :
+
+while ( $query->have_posts() ) : $query->the_post();
+
+$permalink = get_permalink();
+$titulo    = get_the_title();
+
+$contenido = get_the_content(null,false);
+$contenido = strip_shortcodes($contenido);
+$contenido = wp_strip_all_tags($contenido);
+
+$excerpt = wp_trim_words($contenido,45,'...');
+
+$thumb_url = get_the_post_thumbnail_url(null,'large');
+
+echo '<article>';
+
+echo '<h2>'.esc_html($titulo).'</h2>';
+
+if($thumb_url){
+
+echo '<div class="image-container">';
+echo '<a target="_blank" href="'.esc_url($permalink).'">';
+echo '<img src="'.esc_url($thumb_url).'" alt="Imagen del artículo">';
+echo '</a>';
+echo '</div>';
+
+}
+
+echo '<div class="description-container">';
+echo '<p>'.esc_html($excerpt).'</p>';
+echo '<a target="_blank" href="'.esc_url($permalink).'">Continuar leyendo</a>';
+echo '</div>';
+
+echo '</article>';
+
+endwhile;
+
+wp_reset_postdata();
+
+endif;
+
+endforeach;
+
+?>
+
+   <footer>
         <h3 class="titulo">Visítanos en nuestro sitio web</h3>
         <p>Mantente al tanto de todas las novedades visitando <a class="sitio" href="https://www.contraplano.cl">contraplano.cl</a></p>
         <a href="https://www.contraplano.cl" rel="noopener" target="_blank">
@@ -284,20 +271,28 @@ class Newestler_Public {
         
     </footer>
 
-</div><!-- cierre .container -->
+</div>
+
 <?php
-        if ( $full_html ) {
-            ?>
+if($full_html){
+?>
+
 </body>
 </html>
-            <?php
-        } else {
-            ?>
+
+<?php
+}else{
+?>
+
 </div>
-            <?php
-        }
-        return ob_get_clean();
-    }
+
+<?php
+}
+
+return ob_get_clean();
+
+}
+
 }
 
 ?>
