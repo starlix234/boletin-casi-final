@@ -1,8 +1,16 @@
 <?php
 /*
 Plugin Name: Newestler
-Description: Generador de boletines semanales para Contraplano. Incluye bloque de Gutenberg y shortcode para mostrar el boletín.
-Version: 2.0.1
+Description: Generador de boletines semanales para Contraplano. Incluye bloque de Gutenberg y 
+shortcode para mostrar el boletín
+Intrucciones :
+1. Instala y activa el plugin.
+2-Ve a  entradas o agregar una de estas 
+3- Escribe  /new y espera que carge el bloque que se llama Newestler-Boletin semanal
+4-selecciona el bloque anterior y en la barra lateral escribe tus filtro de fecha inicio y fin 
+5-Selecciona generar reporte y luego publica la entrada o pagina para ver los resultados 
+6-Dentro del editor puedes descargar el boletin en html y para ello presiona descargar.
+Version: 2.0.2
 Author: Constanza Leiva-Eduardo Velazquez
 Text Domain: newestler
 Domain Path: /languages
