@@ -1,0 +1,139 @@
+/* Estilos para el boletín semanal */
+
+.titulo{
+    color:white;
+}
+.newestler-boletin {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0.5rem;
+    background-color:#005a87;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.newestler-boletin header {
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.newestler-boletin header img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.newestler-boletin article {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background-color: #f5f5f5;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.newestler-boletin article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.newestler-boletin article h2 {
+    margin-top: 0;
+    color: #004d40;
+    font-size: 1.8rem;
+}
+
+.newestler-boletin .image-container {
+    margin: 1rem 0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.newestler-boletin .image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.newestler-boletin .description-container {
+    text-align: justify;
+    margin: 1rem 0;
+}
+
+.newestler-boletin .description-container a {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    color: #fff;
+    background-color: #004d40;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    white-space: nowrap;
+}
+
+.newestler-boletin .description-container a:hover {
+    background-color: #00362e;
+}
+
+.newestler-boletin footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #00362e;
+    color: #ffffff;
+    border-radius: 0 0 10px 10px;
+    margin-top: 1rem;
+}
+
+.newestler-boletin footer h3 {
+    margin: 0 0 0.5rem 0;
+}
+
+.newestler-boletin footer p {
+    margin: 5px 0;
+}
+
+.newestler-boletin footer a.sitio {
+    color: #00FFAA;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.newestler-boletin footer img.logo-footer {
+    width: 100px;
+    margin-top: 10px;
+}
+
+.newestler-boletin .icons-container {
+    margin: 1.5rem 0 0.5rem 0;
+    text-align: center;
+}
+
+.newestler-boletin .icons-container a {
+    display: inline-block;
+    margin: 0 8px;
+}
+
+.newestler-boletin .icons-container img {
+    width: 40px;
+    height: 40px;
+    transition: transform 0.3s;
+    border-radius: 5px;
+}
+
+.newestler-boletin .icons-container img:hover {
+    transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+    .newestler-boletin { padding: 0.5rem; margin: 1rem; }
+    .newestler-boletin article h2 { font-size: 1.5rem; }
+    .newestler-boletin .description-container p { font-size: 0.875rem; }
+    .newestler-boletin .description-container a { font-size: 0.875rem; }
+    .newestler-boletin .icons-container img { width: 30px; height: 30px; margin: 6px; }
+}
+.link{
+    color:white;
+}
