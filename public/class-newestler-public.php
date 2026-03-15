@@ -48,6 +48,7 @@ class Newestler_Public {
 
         list( $start, $end ) = $this->rango( $start_date, $end_date );
         $secciones = $this->secciones();
+        $included_posts = array(); // Array to track included post IDs
 
         ob_start();
 
@@ -66,7 +67,6 @@ body{
 font-family:Arial,sans-serif;
 line-height:1.6;
 color:#333;
-background:#005a87;
 margin:0;
 padding:0;
 }
@@ -180,7 +180,7 @@ transform:scale(1.2);
 </style>
 
 </head>
-<body style="background:#005a87;">
+<body>
 <div class="container">
 
 <?php
@@ -205,7 +205,7 @@ $query = new WP_Query(array(
 
 'post_type'=>'post',
 'post_status'=>'publish',
-'posts_per_page'=>$seccion['limit'],
+'posts_per_page'=> -1, // Get all posts in category
 'category_name'=>$seccion['slug'],
 
 'date_query'=>array(
@@ -221,47 +221,68 @@ array(
 
 ));
 
-if ( $query->have_posts() ) :
+$posts_to_show = array();
 
-while ( $query->have_posts() ) : $query->the_post();
+if ( $query->have_posts() ) {
 
-$permalink = get_permalink();
-$titulo    = get_the_title();
+    foreach ( $query->posts as $post ) {
 
-$contenido = get_the_content(null,false);
-$contenido = strip_shortcodes($contenido);
-$contenido = wp_strip_all_tags($contenido);
+        if ( ! in_array( $post->ID, $included_posts ) ) {
 
-$excerpt = wp_trim_words($contenido,45,'...');
+            $posts_to_show[] = $post;
 
-$thumb_url = get_the_post_thumbnail_url(null,'large');
+            $included_posts[] = $post->ID;
 
-echo '<article>';
+            if ( count( $posts_to_show ) >= $seccion['limit'] ) {
 
-echo '<h2>'.esc_html($titulo).'</h2>';
+                break;
 
-if($thumb_url){
+            }
 
-echo '<div class="image-container">';
-echo '<a target="_blank" href="'.esc_url($permalink).'">';
-echo '<img src="'.esc_url($thumb_url).'" alt="Imagen del artículo">';
-echo '</a>';
-echo '</div>';
+        }
+
+    }
 
 }
 
-echo '<div class="description-container">';
-echo '<p>'.esc_html($excerpt).'</p>';
-echo '<a target="_blank" href="'.esc_url($permalink).'">Continuar leyendo</a>';
-echo '</div>';
+foreach ( $posts_to_show as $post ) :
 
-echo '</article>';
+    $permalink = get_permalink( $post->ID );
 
-endwhile;
+    $titulo    = get_the_title( $post->ID );
 
-wp_reset_postdata();
+    $contenido = get_the_content( null, false, $post->ID );
 
-endif;
+    $contenido = strip_shortcodes( $contenido );
+
+    $contenido = wp_strip_all_tags( $contenido );
+
+    $excerpt = wp_trim_words( $contenido, 45, '...' );
+
+    $thumb_url = get_the_post_thumbnail_url( $post->ID, 'large' );
+
+    echo '<article>';
+
+    echo '<h2>'.esc_html($titulo).'</h2>';
+
+    if($thumb_url){
+
+    echo '<div class="image-container">';
+    echo '<a target="_blank" href="'.esc_url($permalink).'">';
+    echo '<img src="'.esc_url($thumb_url).'" alt="Imagen del artículo">';
+    echo '</a>';
+    echo '</div>';
+
+    }
+
+    echo '<div class="description-container">';
+    echo '<p>'.esc_html($excerpt).'</p>';
+    echo '<a target="_blank" href="'.esc_url($permalink).'">Continuar leyendo</a>';
+    echo '</div>';
+
+    echo '</article>';
+
+endforeach;
 
 endforeach;
 
